@@ -60,7 +60,7 @@
 - [x] T022 [P] `README.md` with pictures, the other guides in `docs/`, `CHANGELOG.md`
 - [x] T023 [P] Licences in `THIRD_PARTY_NOTICES.md`
 - [x] T024 Workflows in `.github/workflows/`
-- [ ] T025 First release
+- [x] T025 First release
 
 ## Dependencies
 
