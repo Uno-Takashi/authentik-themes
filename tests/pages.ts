@@ -6,7 +6,7 @@ export const originOf = (theme: string) => `http://${theme}.localhost:${port}`;
 
 export const people = {
     alice: { name: "alice", password: "test-only-alice" },
-    /** Has a second factor: set up in tests/session.ts. */
+    /** Has a second factor: set up in tests/authentik/prepare.ts. */
     bob: { name: "bob", password: "test-only-bob" }
 } as const;
 

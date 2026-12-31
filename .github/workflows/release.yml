@@ -35,13 +35,8 @@ jobs:
                   path: built
             - name: The tag is the version in package.json
               run: test "$GITHUB_REF_NAME" = "v$(jq -r .version package.json)"
-            - name: Name the files after the project
-              run: |
-                  mkdir release
-                  for file in built/*.css; do cp "$file" "release/authentik-$(basename "$file")"; done
-                  cp THIRD_PARTY_NOTICES.md release/
-                  cd release
-                  sha256sum -- *.css THIRD_PARTY_NOTICES.md > SHA256SUMS.txt
+            - name: One stylesheet for every theme, the licences and the checksums
+              run: scripts/release.sh built release
             - name: Release notes from CHANGELOG.md
               run: |
                   version="${GITHUB_REF_NAME#v}"
@@ -49,6 +44,16 @@ jobs:
                       CHANGELOG.md > notes.md
                   if ! grep -q '[^[:space:]]' notes.md; then echo "No section for $version in CHANGELOG.md" >&2; exit 1; fi
                   {
+                      echo
+                      echo "## Files"
+                      echo
+                      echo "| Library | Stylesheet to paste |"
+                      echo "| --- | --- |"
+                      for folder in themes/*/; do
+                          name="$(basename "$folder")"
+                          title="$(sed -n 's/^    title: "\(.*\)",$/\1/p' "$folder/theme.mjs")"
+                          echo "| $title | \`authentik-$name.css\` |"
+                      done
                       echo
                       echo "Put the content of one file into _Custom CSS_ of your brand. Where a file comes from can be" \
                           "checked with \`gh attestation verify <file> --repo $GITHUB_REPOSITORY\`; the checksums are in" \

@@ -77,4 +77,9 @@ await Promise.all(
     })
 );
 await browser.close();
-process.stdout.write(`${jobs.length} sets of pictures in artifacts/\n${problems.join("\n")}\n`);
+process.stdout.write(`${jobs.length} sets of pictures in artifacts/\n`);
+if (problems.length > 0) {
+    // scripts/pictures.ts stops here, so that no half-drawn page gets into the README.
+    process.stderr.write(`${problems.join("\n")}\n`);
+    process.exitCode = 1;
+}

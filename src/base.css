@@ -2,7 +2,8 @@
  * The blank sheet under the library's rules. `all: revert` takes a part back to what the browser draws, as it would be on
  * a page that has no PatternFly; the library then starts from where it always starts.
  *
- * Every selector here weighs nothing (the build wraps it in `:where()`), so any rule of a library wins.
+ * The build wraps every selector here in `:where()` and gives it the weight of one id: enough for authentik's own rules, and
+ * less than any rule of a library, which has the same id and its own weight on top.
  */
 
 /* Buttons */
