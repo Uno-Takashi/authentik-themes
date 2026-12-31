@@ -3,8 +3,6 @@
  * library has no part for: the documented `--ak-*` variables, and the PatternFly variables they do not reach yet.
  */
 :root {
-    --at-page-image: none;
-
     --ak-color-accent: var(--at-primary);
     --ak-color-primary: var(--at-primary);
     --ak-color-text: var(--at-text);
@@ -57,6 +55,11 @@
     --ak-c-login__footer--Color: var(--at-muted);
     --ak-c-login__content-BoxShadow: none;
     --ak-global--BackgroundContrastFilter: none;
+}
+
+/* Not repeated below: the dark scheme's block weighs more than a `:root` an administrator writes. */
+:root {
+    --at-page-image: none;
 }
 
 @dark {
