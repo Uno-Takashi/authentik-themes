@@ -1,0 +1,23 @@
+:root {
+    --at-page: var(--faint);
+    --at-surface: var(--card);
+    --at-text: var(--foreground);
+    --at-muted: var(--muted-foreground);
+    --at-border: var(--border);
+    --at-primary: var(--primary);
+    --at-link: var(--primary);
+    --at-info: var(--foreground);
+    --at-success: var(--success);
+    --at-warning: var(--warning);
+    --at-danger: var(--danger);
+    --at-radius: var(--radius-medium);
+    --at-font: var(--font-sans);
+    --at-font-mono: var(--font-mono);
+}
+.pf-c-login__main a:not(.pf-c-button) {
+    text-decoration: underline;
+}
+/* Oat's red on its own tint is a hair too faint to read in the light scheme. */
+.pf-c-alert.pf-m-danger {
+    color: color-mix(in srgb, var(--danger), var(--foreground) 15%);
+}

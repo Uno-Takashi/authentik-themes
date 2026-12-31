@@ -1,0 +1,28 @@
+:root {
+    --at-page: var(--bs-tertiary-bg);
+    --at-surface: var(--bs-body-bg);
+    --at-text: var(--bs-body-color);
+    --at-muted: var(--bs-secondary-color);
+    --at-border: var(--bs-border-color);
+    --at-primary: var(--bs-primary);
+    --at-link: var(--bs-link-color);
+    --at-info: var(--bs-info-text-emphasis);
+    --at-success: var(--bs-success-text-emphasis);
+    --at-warning: var(--bs-warning-text-emphasis);
+    --at-danger: var(--bs-form-invalid-color);
+    --at-radius: var(--bs-border-radius);
+    --at-font: var(--bs-body-font-family);
+    --at-font-mono: var(--bs-font-monospace);
+}
+
+@dark {
+    /* Bootstrap leaves its outline buttons as they are in the dark scheme; on its dark body they are too faint to read. */
+    .pf-c-button.pf-m-secondary {
+        --bs-btn-color: var(--bs-link-color);
+        --bs-btn-border-color: var(--bs-link-color);
+    }
+    .pf-c-button.source-button,
+    .pf-c-button.pf-m-control {
+        --bs-btn-color: var(--bs-body-color);
+    }
+}

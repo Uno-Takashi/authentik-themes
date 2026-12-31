@@ -1,0 +1,27 @@
+:root {
+    --at-page: var(--background);
+    --at-surface: var(--card);
+    --at-text: var(--foreground);
+    --at-muted: var(--muted-foreground);
+    --at-border: var(--border);
+    --at-primary: var(--primary);
+    --at-link: var(--foreground);
+    --at-info: var(--foreground);
+    --at-success: var(--foreground);
+    --at-warning: var(--foreground);
+    --at-danger: var(--destructive);
+    --at-radius: calc(var(--radius) - 2px);
+    --at-font: var(--font-sans);
+    --at-font-mono: var(--font-mono);
+}
+.pf-c-login__main a:not(.pf-c-button) {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+label.pf-c-form__label {
+    margin-block-end: 0.5rem;
+}
+/* Basecoat has nine tenths of the red here, a hair too faint on white. */
+.pf-c-alert.pf-m-danger .pf-c-alert__description {
+    color: var(--destructive);
+}

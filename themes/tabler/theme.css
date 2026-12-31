@@ -1,0 +1,18 @@
+:root {
+    --at-page: var(--tblr-body-bg);
+    --at-surface: var(--tblr-bg-surface);
+    --at-text: var(--tblr-body-color);
+    --at-muted: var(--tblr-secondary-color);
+    --at-border: var(--tblr-border-color);
+    --at-primary: var(--tblr-primary);
+    --at-link: var(--tblr-link-color);
+    --at-info: var(--tblr-info);
+    --at-success: var(--tblr-success);
+    --at-warning: var(--tblr-warning);
+    --at-danger: var(--tblr-danger);
+    --at-radius: var(--tblr-border-radius);
+    --at-font: var(--tblr-body-font-family);
+    --at-font-size: var(--tblr-body-font-size);
+    --at-line-height: var(--tblr-body-line-height);
+    --at-font-mono: var(--tblr-font-monospace);
+}

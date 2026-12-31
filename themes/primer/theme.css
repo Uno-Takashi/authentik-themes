@@ -1,0 +1,52 @@
+:root {
+    --at-page: var(--bgColor-muted, var(--color-canvas-subtle));
+    --at-surface: var(--bgColor-default, var(--color-canvas-default));
+    --at-text: var(--fgColor-default, var(--color-fg-default));
+    --at-muted: var(--fgColor-muted, var(--color-fg-muted));
+    --at-border: var(--borderColor-default, var(--color-border-default));
+    --at-primary: var(--fgColor-accent, var(--color-accent-fg));
+    --at-link: var(--fgColor-accent, var(--color-accent-fg));
+    --at-info: var(--fgColor-accent, var(--color-accent-fg));
+    --at-success: var(--fgColor-success, var(--color-success-fg));
+    --at-warning: var(--fgColor-attention, var(--color-attention-fg));
+    --at-danger: var(--fgColor-danger, var(--color-danger-fg));
+    --at-radius: 6px;
+    --at-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+    --at-font-size: 14px;
+    --at-line-height: 1.5;
+    --at-font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+label.pf-c-form__label {
+    font-weight: 600;
+    margin-block-end: 6px;
+}
+
+/*
+ * Primer CSS 22 has no classes for a flash message and a box any more; GitHub draws them with React. These are its values
+ * for them, in its own variables.
+ */
+.pf-c-login__main,
+.pf-c-card {
+    background-color: var(--bgColor-default);
+    border: 1px solid var(--borderColor-default);
+    border-radius: 6px;
+}
+.pf-c-alert {
+    padding: 16px;
+    border: 1px solid var(--borderColor-accent-muted);
+    border-radius: 6px;
+    background-color: var(--bgColor-accent-muted);
+    color: var(--fgColor-default);
+}
+.pf-c-alert.pf-m-success {
+    border-color: var(--borderColor-success-muted);
+    background-color: var(--bgColor-success-muted);
+}
+.pf-c-alert.pf-m-warning {
+    border-color: var(--borderColor-attention-muted);
+    background-color: var(--bgColor-attention-muted);
+}
+.pf-c-alert.pf-m-danger {
+    border-color: var(--borderColor-danger-muted);
+    background-color: var(--bgColor-danger-muted);
+}
