@@ -11,5 +11,3 @@ versions of authentik and of the libraries.
 | A fix, or an update of a library that hardly shows                                          | patch  |
 | Another theme, another version of authentik, a new major version of a library               | minor  |
 | A theme, a file name or a variable is removed or renamed, a version of authentik is dropped | major  |
-
-Before 1.0.0 a minor version may do what is said for a major one.
