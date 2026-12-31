@@ -58,5 +58,7 @@ export default {
         checkbox: '<input class="checkbox checkbox-primary" type="checkbox">',
         alert: '<div class="alert alert-error">Problem</div>',
         card: '<div class="card card-border bg-base-100">Card</div>'
-    }
+    },
+    /** Said in theme.css, with the reason. */
+    differences: { dark: { button: ["color"] } }
 };

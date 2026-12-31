@@ -21,16 +21,16 @@ menus stay authentik's. It was looked through (overview, applications), but it i
 The comparison (`tests/e2e/fidelity.spec.ts`) covers buttons, fields, selects, labels, checkboxes, messages and cards.
 On purpose, these differ:
 
-| Theme     | Difference                                                                                                               |
-| --------- | ------------------------------------------------------------------------------------------------------------------------ |
-| All       | Links in text are underlined. The space inside the card is authentik's.                                                  |
-| Basecoat  | The text of an error has the full red instead of nine tenths of it, which is too faint on white.                         |
-| Beer CSS  | The arrow of a select is a picture; Beer CSS puts an icon beside it. Its checkbox marks are embedded, 2 kB of icon font. |
-| Bootstrap | Outline buttons in the dark scheme take the colour of links and text; Bootstrap leaves them too dark to read.            |
-| Bulma     | The arrow of a select is drawn as a picture. Small print is a little darker than Bulma's "weak" text.                    |
-| daisyUI   | Links in the dark scheme are lighter than the main colour.                                                               |
-| Oat       | The red text of an error is a little darker.                                                                             |
-| Primer    | Primer CSS 22 has no classes for messages and boxes any more. They are written here, with Primer's variables.            |
+| Theme     | Difference                                                                                                                        |
+| --------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| All       | Links in text are underlined. The space inside the card is authentik's.                                                           |
+| Basecoat  | The text of an error has the full red instead of nine tenths of it, which is too faint on white.                                  |
+| Beer CSS  | The arrow of a select is a picture; Beer CSS puts an icon beside it. Its checkbox marks are embedded, 2 kB of icon font.          |
+| Bootstrap | Outline buttons in the dark scheme take the colour of links and text; Bootstrap leaves them too dark to read.                     |
+| Bulma     | The arrow of a select is drawn as a picture. Small print is a little darker than Bulma's "weak" text.                             |
+| daisyUI   | In the dark scheme the text on the main button is white instead of a very light blue, and links are lighter than the main colour. |
+| Oat       | The red text of an error is a little darker.                                                                                      |
+| Primer    | Primer CSS 22 has no classes for messages and boxes any more. They are written here, with Primer's variables.                     |
 
 ## Contrast
 
