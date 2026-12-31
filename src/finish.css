@@ -174,3 +174,19 @@ input[name="application-search"] {
 .pf-c-form p a {
     text-decoration: underline;
 }
+
+/* The admin interface */
+
+/* A button with a menu. authentik writes on the main colour in white or, in its dark scheme, light grey. */
+.pf-c-dropdown__toggle.pf-m-primary {
+    --pf-c-dropdown__toggle--m-primary--Color: var(--at-on-primary);
+    color: var(--at-on-primary);
+}
+.pf-c-dropdown__toggle.pf-m-primary .pf-c-dropdown__toggle-button {
+    color: var(--at-on-primary);
+}
+/* The cells break words anywhere, and with them a button that may have two lines. */
+td .pf-c-button {
+    white-space: nowrap;
+    overflow-wrap: normal;
+}

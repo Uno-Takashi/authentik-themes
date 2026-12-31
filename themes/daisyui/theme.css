@@ -5,6 +5,7 @@
     --at-muted: color-mix(in oklab, var(--color-base-content) 70%, transparent);
     --at-border: color-mix(in oklab, var(--color-base-content) 15%, transparent);
     --at-primary: var(--color-primary);
+    --at-on-primary: var(--color-primary-content);
     --at-link: var(--color-primary);
     --at-info: var(--color-info);
     --at-success: var(--color-success);

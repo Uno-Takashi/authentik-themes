@@ -7,7 +7,9 @@ export const originOf = (theme: string) => `http://${theme}.localhost:${port}`;
 export const people = {
     alice: { name: "alice", password: "test-only-alice" },
     /** Has a second factor: set up in tests/authentik/prepare.ts. */
-    bob: { name: "bob", password: "test-only-bob" }
+    bob: { name: "bob", password: "test-only-bob" },
+    /** The administrator authentik makes itself, tests/authentik/compose.yml. */
+    akadmin: { name: "akadmin", password: "test-only-admin" }
 } as const;
 
 export type PageCase = {
@@ -135,13 +137,13 @@ export const cases: PageCase[] = [
 ];
 
 /** Signs in on the pages of authentik and leaves the browser's cookies behind. */
-export async function signIn(page: Page, theme: string, name: "alice" | "bob"): Promise<void> {
+export async function signIn(page: Page, theme: string, name: keyof typeof people): Promise<void> {
     await page.goto(originOf(theme) + flow("t-steps"));
     await identify(page, name);
     await page.locator('ak-stage-password input[name="password"]').fill(people[name].password);
     await next(page);
     await page.locator("ak-stage-user-login button").first().click();
-    await page.waitForURL(/\/if\/user\//);
+    await page.waitForURL(/\/if\/(user|admin)\//);
 }
 
 export async function open(page: Page, theme: string, item: PageCase): Promise<void> {

@@ -45,6 +45,7 @@ pages are at `/if/flow/t-login/`, `t-fields`, `t-steps` and so on (`tests/authen
 | `pnpm test:e2e fidelity`                      | Compares each part with the library, drawn from the library's own markup |
 | `pnpm test:e2e pages`                         | Every page in every theme: axe, and nothing wider than a phone           |
 | `pnpm test:e2e focus`                         | Every control shows that it has the keyboard's focus                     |
+| `pnpm test:e2e admin`                         | Buttons of the admin interface can be read                               |
 | `THEMES=oat pnpm test:e2e --project=chromium` | One theme in one browser                                                 |
 | `pnpm screenshots oat --scheme=dark`          | Pictures of every page in `artifacts/`                                   |
 

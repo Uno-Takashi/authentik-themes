@@ -5,6 +5,7 @@
     --at-muted: color-mix(in srgb, var(--bulma-text-weak) 70%, var(--bulma-text-strong));
     --at-border: var(--bulma-border);
     --at-primary: var(--bulma-primary);
+    --at-on-primary: var(--bulma-primary-invert);
     --at-link: var(--bulma-link-text);
     --at-info: var(--bulma-info-on-scheme);
     --at-success: var(--bulma-success-on-scheme);

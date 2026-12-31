@@ -5,6 +5,7 @@
     --at-muted: var(--fgColor-muted, var(--color-fg-muted));
     --at-border: var(--borderColor-default, var(--color-border-default));
     --at-primary: var(--fgColor-accent, var(--color-accent-fg));
+    --at-on-primary: var(--bgColor-default, var(--color-canvas-default));
     --at-link: var(--fgColor-accent, var(--color-accent-fg));
     --at-info: var(--fgColor-accent, var(--color-accent-fg));
     --at-success: var(--fgColor-success, var(--color-success-fg));

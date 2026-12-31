@@ -15,7 +15,7 @@ What an administrator can rely on. A change that breaks it needs a new major ver
 Set on `:root`, free to be set again below the theme:
 
 `--at-page`, `--at-page-image`, `--at-surface`, `--at-text`, `--at-muted`, `--at-link`, `--at-border`, `--at-primary`,
-`--at-info`, `--at-success`, `--at-warning`, `--at-danger`, `--at-radius`, `--at-font`, `--at-font-size`.
+`--at-on-primary`, `--at-info`, `--at-success`, `--at-warning`, `--at-danger`, `--at-radius`, `--at-font`, `--at-font-size`.
 
 The variables of the library are there too, under the library's names. They change with the library.
 
