@@ -2,6 +2,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
+import { settle } from "../../scripts/settle.mjs";
 import { cases, open, port } from "../pages.ts";
 import { root, schemes, themes } from "./support.ts";
 
@@ -26,8 +27,7 @@ async function dress(css: string): Promise<void> {
         body: JSON.stringify({ branding_custom_css: css })
     });
     if (!answer.ok) throw new Error(await answer.text());
-    // authentik remembers a brand for a second here.
-    await new Promise(resolve => setTimeout(resolve, 1500));
+    await settle(port, "plain", css);
 }
 
 // One brand, one theme at a time.
