@@ -5,6 +5,7 @@
     --at-muted: var(--bs-secondary-color);
     --at-border: var(--bs-border-color);
     --at-primary: var(--bs-primary);
+    --at-on-primary: #fff;
     --at-link: var(--bs-link-color);
     --at-info: var(--bs-info-text-emphasis);
     --at-success: var(--bs-success-text-emphasis);

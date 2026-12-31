@@ -2,6 +2,7 @@
 import { AxeBuilder } from "@axe-core/playwright";
 import { expect } from "@playwright/test";
 import { cases, open } from "../pages.ts";
+import { contrastOf } from "./contrast.ts";
 import { schemes, test, themes } from "./support.ts";
 
 /** What authentik's own markup gets wrong, without any theme too; a stylesheet cannot repair it. See docs/limits.md. */
@@ -42,6 +43,11 @@ for (const theme of themes) {
                         nodes.map(node => `${id}: ${node.target.join(" ")} ${node.any[0]?.message ?? ""}`)
                     );
                     expect.soft(found).toEqual([]);
+
+                    for (const button of await page.locator(".pf-c-button.pf-m-primary:enabled").all()) {
+                        const name = `contrast of "${(await button.textContent())?.trim()}"`;
+                        expect.soft(await button.evaluate(contrastOf), name).toBeGreaterThanOrEqual(4.5);
+                    }
 
                     await page.setViewportSize({ width: 360, height: 740 });
                     const wide = await page.evaluate(

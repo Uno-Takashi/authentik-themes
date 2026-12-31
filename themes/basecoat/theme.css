@@ -5,6 +5,7 @@
     --at-muted: var(--muted-foreground);
     --at-border: var(--border);
     --at-primary: var(--primary);
+    --at-on-primary: var(--primary-foreground);
     --at-link: var(--foreground);
     --at-info: var(--foreground);
     --at-success: var(--foreground);

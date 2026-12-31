@@ -47,14 +47,14 @@ Choose a main colour with a contrast of at least 4.5:1 to the text on it and, wh
 The theme describes itself to authentik with a few variables of its own; they are the last word on the page around the card,
 icons, borders of authentik's own parts and links.
 
-| Variable                                                   | What it is                                 |
-| ---------------------------------------------------------- | ------------------------------------------ |
-| `--at-page`, `--at-surface`                                | The page, and the card on it               |
-| `--at-page-image`                                          | A picture behind the card; `none` at first |
-| `--at-text`, `--at-muted`, `--at-link`, `--at-border`      | Text, small print, links, lines            |
-| `--at-primary`                                             | The mark of a chosen tab, icons            |
-| `--at-info`, `--at-success`, `--at-warning`, `--at-danger` | Colours of states                          |
-| `--at-radius`, `--at-font`, `--at-font-size`               | Corners and letters                        |
+| Variable                                                   | What it is                                               |
+| ---------------------------------------------------------- | -------------------------------------------------------- |
+| `--at-page`, `--at-surface`                                | The page, and the card on it                             |
+| `--at-page-image`                                          | A picture behind the card; `none` at first               |
+| `--at-text`, `--at-muted`, `--at-link`, `--at-border`      | Text, small print, links, lines                          |
+| `--at-primary`, `--at-on-primary`                          | The mark of a chosen tab, icons; and text on that colour |
+| `--at-info`, `--at-success`, `--at-warning`, `--at-danger` | Colours of states                                        |
+| `--at-radius`, `--at-font`, `--at-font-size`               | Corners and letters                                      |
 
 ## A background picture
 

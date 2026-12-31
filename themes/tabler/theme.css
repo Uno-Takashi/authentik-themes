@@ -5,6 +5,7 @@
     --at-muted: var(--tblr-secondary-color);
     --at-border: var(--tblr-border-color);
     --at-primary: var(--tblr-primary);
+    --at-on-primary: var(--tblr-primary-fg);
     --at-link: var(--tblr-link-color);
     --at-info: var(--tblr-info);
     --at-success: var(--tblr-success);

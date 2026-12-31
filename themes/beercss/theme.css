@@ -5,6 +5,7 @@
     --at-muted: var(--on-surface-variant);
     --at-border: var(--outline-variant);
     --at-primary: var(--primary);
+    --at-on-primary: var(--on-primary);
     --at-link: var(--primary);
     --at-info: var(--secondary);
     --at-success: var(--primary);
