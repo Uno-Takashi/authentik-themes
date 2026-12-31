@@ -32,7 +32,8 @@ stylesheet: paste it into the _Custom CSS_ field of a brand. Nothing to install,
 1. Take a file from the [releases](https://github.com/Uno-Takashi/authentik-themes/releases), or build it (below).
 2. In authentik's admin interface: _System → Brands_, edit your brand, _Branding settings → Custom CSS_. Replace what is
    there with the content of the file, and save.
-3. Reload the login page. authentik remembers a brand for up to half a minute, so the first reload may still show the old one.
+3. Reload the login page after half a minute. Each process of the server shows the brand it remembers once more before it
+   takes the new one, so the first few reloads may still have the old look.
 
 Logo and title stay the ones of the brand. [docs/configuration.md](docs/configuration.md) says how to change colours or
 add a background picture; [docs/limits.md](docs/limits.md) what a stylesheet cannot do.
