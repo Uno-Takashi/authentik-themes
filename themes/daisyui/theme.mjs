@@ -60,5 +60,5 @@ export default {
         card: '<div class="card card-border bg-base-100">Card</div>'
     },
     /** Said in theme.css, with the reason. */
-    differences: { dark: { button: ["color"] } }
+    differences: { dark: { button: ["color"], checkbox: ["color"] } }
 };
