@@ -35,4 +35,5 @@ On purpose, these differ:
 ## Contrast
 
 Text has at least 4.5:1 on every tested page. Placeholders follow the library: Bulma's are fainter than that. axe does not
-check them, and every field has a label.
+check them, and every field has a label. Primer's main button has 4.1:1 in the dark scheme while the pointer is on it; the
+colour is Primer's own.
