@@ -1,0 +1,193 @@
+/*
+ * The blank sheet under the library's rules. `all: revert` takes a part back to what the browser draws, as it would be on
+ * a page that has no PatternFly; the library then starts from where it always starts.
+ *
+ * Every selector here weighs nothing (the build wraps it in `:where()`), so any rule of a library wins.
+ */
+
+/* Buttons */
+.pf-c-button,
+.pf-c-button::before,
+.pf-c-button::after,
+.pf-c-form-control,
+.pf-c-form__label,
+.pf-c-form__label-text,
+.pf-c-form__helper-text,
+.pf-c-check,
+.pf-c-check__input,
+.pf-c-check__label,
+.pf-c-switch.remember-me-switch,
+.remember-me-switch .pf-c-switch__input,
+.remember-me-switch .pf-c-form__label,
+.pf-c-input-group,
+.pf-c-alert,
+.pf-c-alert__icon,
+.pf-c-alert__title,
+.pf-c-alert__description,
+.pf-c-login__main .pf-c-title,
+.pf-c-login__main-header .pf-c-title,
+.pf-c-form .pf-c-title,
+.pf-c-form .pf-c-list {
+    all: revert;
+    box-sizing: border-box;
+}
+.pf-c-button,
+.pf-c-form-control {
+    margin: 0;
+    font: inherit;
+    color: inherit;
+}
+.pf-c-check__input,
+.pf-c-switch__input {
+    margin: 0;
+    font: inherit;
+}
+.pf-c-button {
+    display: inline-block;
+    letter-spacing: normal;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+.pf-c-button:disabled {
+    cursor: not-allowed;
+}
+.pf-c-button.pf-m-plain,
+.pf-c-button.pf-m-link {
+    padding: 0.375rem 0.5rem;
+    background: none;
+    border: 0;
+}
+.pf-c-button.pf-m-link {
+    color: var(--at-link);
+}
+.pf-c-button.pf-m-block {
+    width: 100%;
+}
+.pf-c-button__icon,
+.pf-c-button__progress {
+    all: revert;
+    display: inline-flex;
+    align-items: center;
+}
+.pf-c-button.pf-m-progress,
+.pf-c-button.source-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+/* Fields */
+.pf-c-form {
+    display: grid;
+    gap: var(--at-gap, 1rem);
+}
+.pf-c-form__group.pf-m-action {
+    margin: 0;
+}
+.pf-c-form-control {
+    display: block;
+    width: 100%;
+}
+.pf-c-form-control.pf-m-monospace {
+    font-family: var(--at-font-mono, ui-monospace, monospace);
+}
+.pf-c-form__label {
+    display: inline-block;
+}
+/* Before the reset this came from PatternFly; the word stands in the attribute. */
+.pf-c-form__label-text[data-required-label]::after {
+    content: "\a0*";
+    color: var(--at-danger);
+}
+.pf-c-form__helper-text {
+    margin: 0.25rem 0 0;
+    font-size: 0.875em;
+    color: var(--at-muted);
+}
+.pf-c-form__helper-text.pf-m-error {
+    color: var(--at-danger);
+}
+.pf-c-input-group {
+    display: flex;
+    width: 100%;
+}
+.pf-c-input-group .pf-c-form-control {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+.pf-c-check,
+.pf-c-switch.remember-me-switch {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.pf-c-switch.remember-me-switch {
+    margin-block-start: 0.5rem;
+}
+.pf-c-form__label,
+.pf-c-form__label.pf-c-check__label {
+    margin-block-end: 0.25rem;
+}
+.remember-me-switch .pf-c-form__label {
+    margin: 0;
+}
+
+/* Messages */
+.pf-c-alert {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 0.625rem;
+    text-align: start;
+}
+.pf-c-alert__icon {
+    grid-column: 1;
+    line-height: inherit;
+}
+.pf-c-alert__title {
+    grid-column: 2;
+    margin: 0;
+    font-size: inherit;
+    font-weight: 600;
+}
+.pf-c-alert__description {
+    grid-column: 2;
+    color: inherit;
+}
+
+/* The page of a flow */
+.pf-c-login__main,
+.pf-c-card {
+    font-family: var(--at-font);
+    font-size: var(--at-font-size, 1rem);
+    line-height: var(--at-line-height, 1.5);
+    letter-spacing: var(--at-letter-spacing, normal);
+}
+.pf-c-login {
+    background-color: var(--at-page);
+    color: var(--at-text);
+}
+.pf-c-login__main {
+    background-color: var(--at-surface);
+    color: var(--at-text);
+}
+.pf-c-login__main .pf-c-title,
+.pf-c-login__main-header .pf-c-title {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+.pf-c-form .pf-c-title {
+    margin: 0 0 0.5rem;
+}
+.pf-c-login__main-footer-band {
+    color: var(--at-muted);
+}
+
+/* A choice of second factors */
+.authenticator-button {
+    width: 100%;
+    background: transparent;
+    border: 1px solid var(--at-border);
+    border-radius: var(--at-radius);
+}

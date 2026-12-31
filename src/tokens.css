@@ -1,0 +1,65 @@
+/*
+ * What a theme says about itself (`--at-*`, set in themes/<name>/theme.css), handed to everything of authentik that a
+ * library has no part for: the documented `--ak-*` variables, and the PatternFly variables they do not reach yet.
+ */
+:root {
+    --at-page-image: none;
+
+    --ak-color-accent: var(--at-primary);
+    --ak-color-primary: var(--at-primary);
+    --ak-color-text: var(--at-text);
+    --ak-color-text-muted: var(--at-muted);
+    --ak-color-link: var(--at-link);
+    --ak-color-surface: var(--at-surface);
+    --ak-color-surface-muted: var(--at-page);
+    --ak-color-border: var(--at-border);
+    --ak-color-info: var(--at-info);
+    --ak-color-success: var(--at-success);
+    --ak-color-warning: var(--at-warning);
+    --ak-color-danger: var(--at-danger);
+    --ak-radius-sm: var(--at-radius);
+    --ak-accent: var(--at-primary);
+    --ak-global--background-image: var(--at-page-image);
+
+    --pf-global--FontFamily--sans-serif: var(--at-font);
+    --pf-global--FontFamily--text: var(--at-font);
+    --pf-global--FontFamily--heading--sans-serif: var(--at-font);
+    --pf-global--FontFamily--redhat-updated--sans-serif: var(--at-font);
+    --pf-global--FontFamily--redhat-updated--heading--sans-serif: var(--at-font);
+    --pf-global--Color--100: var(--at-text);
+    --pf-global--Color--200: var(--at-muted);
+    --pf-global--Color--dark-100: var(--at-text);
+    --pf-global--Color--dark-200: var(--at-muted);
+    --pf-global--BackgroundColor--100: var(--at-surface);
+    --pf-global--BackgroundColor--150: var(--at-page);
+    --pf-global--BackgroundColor--200: var(--at-page);
+    --pf-global--BackgroundColor--light-100: var(--at-surface);
+    --pf-global--BackgroundColor--light-200: var(--at-page);
+    --pf-global--BorderColor--100: var(--at-border);
+    --pf-global--BorderColor--200: var(--at-border);
+    --pf-global--BorderColor--300: var(--at-border);
+    --pf-global--BorderColor--dark-100: var(--at-border);
+    --pf-global--primary-color--100: var(--at-primary);
+    --pf-global--primary-color--200: var(--at-primary);
+    --pf-global--active-color--100: var(--at-primary);
+    --pf-global--link--Color: var(--at-link);
+    --pf-global--link--Color--hover: var(--at-link);
+    --pf-global--link--Color--visited: var(--at-link);
+    --pf-global--success-color--100: var(--at-success);
+    --pf-global--warning-color--100: var(--at-warning);
+    --pf-global--danger-color--100: var(--at-danger);
+    --pf-global--info-color--100: var(--at-info);
+    --pf-global--BorderRadius--sm: var(--at-radius);
+
+    --ak-c-login__main--BackgroundColor: var(--at-surface);
+    --ak-c-login__main--Color: var(--at-text);
+    --ak-c-login__main--BoxShadow: none;
+    --ak-c-login__footer--Color: var(--at-muted);
+    --ak-c-login__content-BoxShadow: none;
+    --ak-global--BackgroundContrastFilter: none;
+}
+
+@dark {
+    /* The same names again: authentik gives them other values for its dark scheme, with more weight. */
+    @tokens;
+}

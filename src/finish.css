@@ -1,0 +1,172 @@
+/*
+ * After the library: what its rules cannot know about the places they were moved to. Kept short; looks belong to the
+ * library, only arrangement is done here.
+ */
+
+/* A library may follow the system; authentik lets everybody choose. */
+:root {
+    color-scheme: light;
+}
+@dark {
+    :root {
+        color-scheme: dark;
+    }
+}
+
+/* Text */
+.pf-c-login__main-header .pf-c-title {
+    margin: 0;
+}
+
+/* Fields */
+.pf-c-form-control {
+    width: 100%;
+    max-width: none;
+}
+.pf-c-input-group {
+    flex-flow: row nowrap;
+}
+.pf-c-input-group .pf-c-form-control {
+    flex: 1 1 0;
+    width: auto;
+    margin: 0;
+    min-width: 0;
+}
+.pf-c-form-control[type="file"] {
+    align-content: center;
+}
+.pf-c-alert {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    row-gap: 0;
+    margin: 0;
+}
+.pf-c-form-control::placeholder {
+    font-style: normal;
+}
+/* authentik shows a problem below the field; the label keeps its colour. */
+.pf-c-form__label-text {
+    font-weight: inherit;
+}
+/* Far enough from the field above it for a finger. */
+.remember-me-switch {
+    min-height: 1.5rem;
+    margin-block-start: 0.5rem;
+}
+.source-button .pf-c-button__icon img {
+    display: block;
+    width: 1.25em;
+    height: 1.25em;
+}
+fieldset[name="login-sources"] {
+    justify-content: center;
+}
+
+/* Buttons */
+.pf-c-button.pf-m-block {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* PatternFly pulls the row out by the margins of its buttons, which are gone. */
+.pf-c-form__actions {
+    margin: 0;
+    gap: 0.5rem;
+}
+
+/* A choice of second factors */
+.authenticator-button {
+    display: grid;
+    grid-template-columns: 2rem 1fr;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    text-align: start;
+}
+.authenticator-button .content > * {
+    margin: 0;
+}
+.authenticator-button .content > :first-child {
+    font-size: 1em;
+    font-weight: 600;
+}
+.authenticator-button:hover {
+    background-color: var(--at-page);
+}
+fieldset[name="device-challenges"] {
+    display: grid;
+    gap: 0.5rem;
+    border: 0;
+    padding: 0;
+}
+
+/* The corner with the languages stands on the page, not on a photograph. */
+ak-locale-select {
+    --ak-c-locale-select--Color: var(--at-muted);
+    --ak-c-locale-select--label--Color: var(--at-muted);
+}
+ak-locale-select,
+.pf-c-login__footer,
+.pf-c-login__footer a {
+    color: var(--at-muted);
+}
+
+/* The cards. Their parts bring the space around them. */
+.pf-c-login__main,
+.pf-c-card {
+    padding: 0;
+    margin: 0;
+}
+.pf-c-login__main {
+    display: flex;
+}
+
+/* The page of a flow. authentik paints the column of a sidebar behind the page; `isolation` keeps it over the colour. */
+.pf-c-login {
+    isolation: isolate;
+}
+.pf-c-login__main {
+    height: auto;
+}
+@media (width <= 36.25rem) or (height <= 27.5rem) {
+    .pf-c-login {
+        background-color: var(--at-surface);
+    }
+    .pf-c-login__main {
+        border-color: transparent !important;
+        border-radius: 0;
+        box-shadow: none !important;
+    }
+}
+@media (width >= 70rem) and (height > 27.5rem) {
+    .pf-c-login__main[data-layout^="sidebar"] {
+        height: 100%;
+        border-block: 0;
+        border-radius: 0;
+        box-shadow: none !important;
+    }
+}
+
+/* The library of applications */
+[part="background-default-slant"] {
+    background-color: transparent;
+}
+[part="background-wrapper"] {
+    background-color: var(--at-page);
+}
+.pf-c-card[part="card"] {
+    height: 100%;
+}
+.pf-c-card[part="card"] .pf-c-card__title,
+.pf-c-card[part="card"] a {
+    text-decoration: none;
+}
+input[name="application-search"] {
+    font-size: inherit;
+}
+
+/* A link among words is told by more than its colour. */
+.pf-c-login__main-footer-band-item a,
+.pf-c-form p a {
+    text-decoration: underline;
+}
