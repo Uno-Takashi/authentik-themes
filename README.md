@@ -21,7 +21,7 @@ stylesheet: paste it into the _Custom CSS_ field of a brand. Nothing to install,
 - **The library's own rules, not a likeness.** The build takes the stylesheet a library publishes and rewrites its
   selectors to authentik's elements: `.btn-primary` becomes authentik's main button, with every state it has. A test
   compares the result with the library in a browser, property by property.
-- **Every page of a login**: password, second factors, passkeys, recovery codes, consent, prompts, messages, the four
+- **The pages of a login**: password, second factors, passkeys, recovery codes, consent, prompts, messages, the four
   layouts. The page of applications and the user settings follow.
 - **Light and dark**, as authentik decides: the system's preference or the brand's setting.
 - **Readable**: the pages are checked with axe (WCAG 2.2 AA), contrast included, and fit a phone 360 px wide.
@@ -32,7 +32,7 @@ stylesheet: paste it into the _Custom CSS_ field of a brand. Nothing to install,
 1. Take a file from the [releases](https://github.com/Uno-Takashi/authentik-themes/releases), or build it (below).
 2. In authentik's admin interface: _System → Brands_, edit your brand, _Branding settings → Custom CSS_. Replace what is
    there with the content of the file, and save.
-3. Reload the login page. authentik remembers a brand for some seconds, so the first reload may still show the old one.
+3. Reload the login page. authentik remembers a brand for up to half a minute, so the first reload may still show the old one.
 
 Logo and title stay the ones of the brand. [docs/configuration.md](docs/configuration.md) says how to change colours or
 add a background picture; [docs/limits.md](docs/limits.md) what a stylesheet cannot do.

@@ -6,8 +6,8 @@ export default defineConfig({
     fullyParallel: true,
     forbidOnly: Boolean(process.env["CI"]),
     retries: process.env["CI"] ? 1 : 0,
-    // One authentik answers all of them.
-    workers: process.env["CI"] ? 2 : 8,
+    // One authentik answers all of them. With more at once Firefox now and then never ends loading a page, theme or not.
+    workers: process.env["CI"] ? 2 : 4,
     timeout: 45_000,
     reporter: process.env["CI"] ? [["github"], ["list"]] : [["dot"]],
     use: { locale: "en-US", trace: "retain-on-failure" },
