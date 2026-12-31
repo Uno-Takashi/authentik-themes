@@ -14,7 +14,8 @@ What the themes do not do, and what was decided on purpose.
 ## The admin interface
 
 authentik puts the same CSS into the admin interface. Buttons, fields and cards look like the library's there too, tables and
-menus stay authentik's. It was looked through (overview, applications), but it is not covered by the tests.
+menus stay authentik's. The overview, the users and the applications were looked through in both schemes; the tests cover
+only the buttons of the last two.
 
 ## Differences from the libraries
 
