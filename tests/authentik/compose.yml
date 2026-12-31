@@ -1,0 +1,51 @@
+# An authentik of its own for the tests, on this machine only. Nothing here is a secret: the server holds test data and
+# is thrown away afterwards.
+name: authentik-themes-e2e
+
+x-authentik: &authentik
+    image: ghcr.io/goauthentik/server:${AUTHENTIK_TAG:-2026.11.1}
+    environment:
+        AUTHENTIK_POSTGRESQL__HOST: postgresql
+        AUTHENTIK_POSTGRESQL__NAME: authentik
+        AUTHENTIK_POSTGRESQL__USER: authentik
+        AUTHENTIK_POSTGRESQL__PASSWORD: test-only
+        AUTHENTIK_SECRET_KEY: test-only-test-only-test-only-test-only-test-only-test
+        E2E_PORT: ${E2E_PORT:-18200}
+        # A theme is there as soon as it is pushed.
+        AUTHENTIK_CACHE__TIMEOUT_BRANDS: 1
+        AUTHENTIK_WEB__BASE_URL: http://localhost:${E2E_PORT:-18200}
+        # Many browsers at once.
+        AUTHENTIK_WEB__WORKERS: 8
+        AUTHENTIK_BOOTSTRAP_PASSWORD: test-only-admin
+        AUTHENTIK_BOOTSTRAP_TOKEN: test-only-token
+        AUTHENTIK_BOOTSTRAP_EMAIL: admin@example.com
+        AUTHENTIK_DISABLE_UPDATE_CHECK: "true"
+        AUTHENTIK_ERROR_REPORTING__ENABLED: "false"
+        AUTHENTIK_AVATARS: initials
+    shm_size: 512mb
+    # The image asks every 30 seconds.
+    healthcheck: { test: [CMD, ak, healthcheck], interval: 3s, timeout: 30s, retries: 60 }
+    depends_on:
+        postgresql: { condition: service_healthy }
+
+services:
+    postgresql:
+        image: postgres:16-alpine
+        environment: { POSTGRES_DB: authentik, POSTGRES_USER: authentik, POSTGRES_PASSWORD: test-only }
+        tmpfs: [/var/lib/postgresql/data]
+        healthcheck:
+            test: [CMD-SHELL, pg_isready -U authentik]
+            interval: 2s
+            retries: 30
+    server:
+        <<: *authentik
+        command: server
+        ports: ["127.0.0.1:${E2E_PORT:-18200}:9000"]
+    worker:
+        <<: *authentik
+        command: worker
+        # The server migrates the database first; two at once get in each other's way.
+        depends_on:
+            postgresql: { condition: service_healthy }
+            server: { condition: service_healthy }
+        volumes: ["./blueprints:/blueprints/themes:ro"]

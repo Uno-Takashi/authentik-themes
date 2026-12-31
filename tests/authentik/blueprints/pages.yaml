@@ -1,0 +1,791 @@
+# Every page of a login that a theme has to draw, each in a flow of its own. All values are made up.
+version: 1
+metadata:
+    name: Themes - test pages
+context: {}
+entries:
+    - model: authentik_blueprints.metaapplyblueprint
+      attrs: { identifiers: { name: Default - Authentication flow }, required: true }
+    - model: authentik_blueprints.metaapplyblueprint
+      attrs:
+          { identifiers: { name: Default - Provider authorization flow (explicit consent) }, required: true }
+    - model: authentik_blueprints.metaapplyblueprint
+      attrs: { identifiers: { name: Default - Provider invalidation flow }, required: true }
+    - model: authentik_blueprints.metaapplyblueprint
+      attrs: { identifiers: { name: Default - Source authentication flow }, required: true }
+    - model: authentik_blueprints.metaapplyblueprint
+      attrs: { identifiers: { name: Default - TOTP MFA setup flow }, required: true }
+    - model: authentik_blueprints.metaapplyblueprint
+      attrs: { identifiers: { name: System - OAuth2 Provider - Scopes }, required: true }
+
+    # People
+    - model: authentik_core.user
+      identifiers: { username: alice }
+      id: alice
+      attrs: { name: Alice Example, email: alice@example.com, password: test-only-alice }
+    - model: authentik_core.user
+      identifiers: { username: bob }
+      id: bob
+      attrs: { name: Bob Example, email: bob@example.com, password: test-only-bob }
+    - model: authentik_sources_oauth.oauthsource
+      identifiers: { slug: github }
+      id: source-github
+      attrs:
+          name: GitHub
+          provider_type: github
+          consumer_key: test-only
+          consumer_secret: test-only
+          authentication_flow: !Find [authentik_flows.flow, [slug, default-source-authentication]]
+    - model: authentik_sources_oauth.oauthsource
+      identifiers: { slug: google }
+      id: source-google
+      attrs:
+          name: Google
+          provider_type: google
+          consumer_key: test-only
+          consumer_secret: test-only
+          authentication_flow: !Find [authentik_flows.flow, [slug, default-source-authentication]]
+    - model: authentik_sources_oauth.oauthsource
+      identifiers: { slug: gitlab }
+      id: source-gitlab
+      attrs:
+          name: GitLab
+          provider_type: gitlab
+          consumer_key: test-only
+          consumer_secret: test-only
+          authentication_flow: !Find [authentik_flows.flow, [slug, default-source-authentication]]
+
+    # Signing in: one page with everything on it
+    - model: authentik_flows.flow
+      identifiers: { slug: t-recovery }
+      id: flow-t-recovery
+      attrs:
+          {
+              name: t-recovery,
+              title: "Reset your password",
+              designation: recovery,
+              authentication: none,
+              layout: stacked
+          }
+    - model: authentik_flows.flow
+      identifiers: { slug: t-enroll }
+      id: flow-t-enroll
+      attrs:
+          {
+              name: t-enroll,
+              title: "Create an account",
+              designation: enrollment,
+              authentication: none,
+              layout: stacked
+          }
+    - model: authentik_stages_password.passwordstage
+      identifiers: { name: t-password }
+      id: t-password
+      attrs:
+          backends: [authentik.core.auth.InbuiltBackend]
+          allow_show_password: true
+    - model: authentik_stages_identification.identificationstage
+      identifiers: { name: t-login }
+      id: t-login
+      attrs:
+          user_fields: [username, email]
+          password_stage: !KeyOf t-password
+          sources: [!KeyOf source-github, !KeyOf source-google, !KeyOf source-gitlab]
+          show_source_labels: true
+          enable_remember_me: true
+          enrollment_flow: !KeyOf flow-t-enroll
+          recovery_flow: !KeyOf flow-t-recovery
+          passwordless_flow: !KeyOf flow-t-recovery
+    - model: authentik_stages_identification.identificationstage
+      identifiers: { name: t-identify }
+      id: t-identify
+      attrs: { user_fields: [username, email], pretend_user_exists: false }
+    - model: authentik_stages_user_login.userloginstage
+      identifiers: { name: t-user-login }
+      id: t-user-login
+      attrs: { session_duration: seconds=0 }
+    - model: authentik_stages_user_login.userloginstage
+      identifiers: { name: t-stay }
+      id: t-stay
+      attrs: { session_duration: seconds=0, remember_me_offset: days=30 }
+    - model: authentik_stages_authenticator_validate.authenticatorvalidatestage
+      identifiers: { name: t-validate }
+      id: t-validate
+      attrs:
+          device_classes: [static, totp, webauthn]
+          not_configured_action: skip
+    - model: authentik_flows.flow
+      identifiers: { slug: t-login }
+      id: flow-t-login
+      attrs:
+          {
+              name: t-login,
+              title: "Welcome back",
+              designation: authentication,
+              authentication: none,
+              layout: stacked
+          }
+    - model: authentik_flows.flowstagebinding
+      identifiers: { target: !KeyOf flow-t-login, stage: !KeyOf t-login, order: 10 }
+    - model: authentik_flows.flowstagebinding
+      identifiers: { target: !KeyOf flow-t-login, stage: !KeyOf t-validate, order: 20 }
+    - model: authentik_flows.flowstagebinding
+      identifiers: { target: !KeyOf flow-t-login, stage: !KeyOf t-user-login, order: 30 }
+    - model: authentik_flows.flow
+      identifiers: { slug: t-login-content-left }
+      id: flow-t-login-content-left
+      attrs:
+          {
+              name: t-login-content-left,
+              title: "Welcome back",
+              designation: authentication,
+              authentication: none,
+              layout: content_left
+          }
+    - model: authentik_flows.flowstagebinding
+      identifiers: { target: !KeyOf flow-t-login-content-left, stage: !KeyOf t-login, order: 10 }
+    - model: authentik_flows.flowstagebinding
+      identifiers: { target: !KeyOf flow-t-login-content-left, stage: !KeyOf t-validate, order: 20 }
+    - model: authentik_flows.flowstagebinding
+      identifiers: { target: !KeyOf flow-t-login-content-left, stage: !KeyOf t-user-login, order: 30 }
+    - model: authentik_flows.flow
+      identifiers: { slug: t-login-content-right }
+      id: flow-t-login-content-right
+      attrs:
+          {
+              name: t-login-content-right,
+              title: "Welcome back",
+              designation: authentication,
+              authentication: none,
+              layout: content_right
+          }
+    - model: authentik_flows.flowstagebinding
+      identifiers: { target: !KeyOf flow-t-login-content-right, stage: !KeyOf t-login, order: 10 }
+    - model: authentik_flows.flowstagebinding
+      identifiers: { target: !KeyOf flow-t-login-content-right, stage: !KeyOf t-validate, order: 20 }
+    - model: authentik_flows.flowstagebinding
+      identifiers: { target: !KeyOf flow-t-login-content-right, stage: !KeyOf t-user-login, order: 30 }
+    - model: authentik_flows.flow
+      identifiers: { slug: t-login-sidebar-left }
+      id: flow-t-login-sidebar-left
+      attrs:
+          {
+              name: t-login-sidebar-left,
+              title: "Welcome back",
+              designation: authentication,
+              authentication: none,
+              layout: sidebar_left
+          }
+    - model: authentik_flows.flowstagebinding
+      identifiers: { target: !KeyOf flow-t-login-sidebar-left, stage: !KeyOf t-login, order: 10 }
+    - model: authentik_flows.flowstagebinding
+      identifiers: { target: !KeyOf flow-t-login-sidebar-left, stage: !KeyOf t-validate, order: 20 }
+    - model: authentik_flows.flowstagebinding
+      identifiers: { target: !KeyOf flow-t-login-sidebar-left, stage: !KeyOf t-user-login, order: 30 }
+    - model: authentik_flows.flow
+      identifiers: { slug: t-login-sidebar-right }
+      id: flow-t-login-sidebar-right
+      attrs:
+          {
+              name: t-login-sidebar-right,
+              title: "Welcome back",
+              designation: authentication,
+              authentication: none,
+              layout: sidebar_right
+          }
+    - model: authentik_flows.flowstagebinding
+      identifiers: { target: !KeyOf flow-t-login-sidebar-right, stage: !KeyOf t-login, order: 10 }
+    - model: authentik_flows.flowstagebinding
+      identifiers: { target: !KeyOf flow-t-login-sidebar-right, stage: !KeyOf t-validate, order: 20 }
+    - model: authentik_flows.flowstagebinding
+      identifiers: { target: !KeyOf flow-t-login-sidebar-right, stage: !KeyOf t-user-login, order: 30 }
+    - model: authentik_flows.flow
+      identifiers: { slug: t-steps }
+      id: flow-t-steps
+      attrs:
+          {
+              name: t-steps,
+              title: "Welcome to authentik!",
+              designation: authentication,
+              authentication: none,
+              layout: stacked
+          }
+    - model: authentik_flows.flowstagebinding
+      identifiers: { target: !KeyOf flow-t-steps, stage: !KeyOf t-identify, order: 10 }
+    - model: authentik_flows.flowstagebinding
+      identifiers: { target: !KeyOf flow-t-steps, stage: !KeyOf t-password, order: 20 }
+    - model: authentik_flows.flowstagebinding
+      identifiers: { target: !KeyOf flow-t-steps, stage: !KeyOf t-validate, order: 30 }
+    - model: authentik_flows.flowstagebinding
+      identifiers: { target: !KeyOf flow-t-steps, stage: !KeyOf t-stay, order: 40 }
+    - model: authentik_flows.flowstagebinding
+      identifiers: { target: !KeyOf flow-t-recovery, stage: !KeyOf t-identify, order: 10 }
+
+    # Every kind of field
+    - model: authentik_stages_prompt.prompt
+      identifiers: { name: t-f_alert_info }
+      id: f_alert_info
+      attrs:
+          {
+              field_key: f_alert_info,
+              label: "Good to know",
+              type: alert_info,
+              required: false,
+              order: 0,
+              placeholder_expression: false,
+              initial_value_expression: false,
+              placeholder: "",
+              initial_value: "This is a message for your information.",
+              sub_text: ""
+          }
+    - model: authentik_stages_prompt.prompt
+      identifiers: { name: t-f_alert_warning }
+      id: f_alert_warning
+      attrs:
+          {
+              field_key: f_alert_warning,
+              label: "Take care",
+              type: alert_warning,
+              required: false,
+              order: 10,
+              placeholder_expression: false,
+              initial_value_expression: false,
+              placeholder: "",
+              initial_value: "This is a warning.",
+              sub_text: ""
+          }
+    - model: authentik_stages_prompt.prompt
+      identifiers: { name: t-f_alert_danger }
+      id: f_alert_danger
+      attrs:
+          {
+              field_key: f_alert_danger,
+              label: "Problem",
+              type: alert_danger,
+              required: false,
+              order: 20,
+              placeholder_expression: false,
+              initial_value_expression: false,
+              placeholder: "",
+              initial_value: "Something is wrong.",
+              sub_text: ""
+          }
+    - model: authentik_stages_prompt.prompt
+      identifiers: { name: t-f_static }
+      id: f_static
+      attrs:
+          {
+              field_key: f_static,
+              label: "-",
+              type: static,
+              required: false,
+              order: 30,
+              placeholder_expression: false,
+              initial_value_expression: false,
+              placeholder: "",
+              initial_value: "<strong>Tell us about you.</strong> Text with <a href='https://example.com'>a link</a>.",
+              sub_text: ""
+          }
+    - model: authentik_stages_prompt.prompt
+      identifiers: { name: t-f_username }
+      id: f_username
+      attrs:
+          {
+              field_key: f_username,
+              label: "Username",
+              type: username,
+              required: true,
+              order: 40,
+              placeholder_expression: false,
+              initial_value_expression: false,
+              placeholder: "alice",
+              initial_value: "",
+              sub_text: ""
+          }
+    - model: authentik_stages_prompt.prompt
+      identifiers: { name: t-f_email }
+      id: f_email
+      attrs:
+          {
+              field_key: f_email,
+              label: "Email address",
+              type: email,
+              required: true,
+              order: 50,
+              placeholder_expression: false,
+              initial_value_expression: false,
+              placeholder: "alice@example.com",
+              initial_value: "",
+              sub_text: ""
+          }
+    - model: authentik_stages_prompt.prompt
+      identifiers: { name: t-f_password }
+      id: f_password
+      attrs:
+          {
+              field_key: f_password,
+              label: "Password",
+              type: password,
+              required: true,
+              order: 60,
+              placeholder_expression: false,
+              initial_value_expression: false,
+              placeholder: "",
+              initial_value: "",
+              sub_text: "At least 8 characters."
+          }
+    - model: authentik_stages_prompt.prompt
+      identifiers: { name: t-f_text }
+      id: f_text
+      attrs:
+          {
+              field_key: f_text,
+              label: "Full name",
+              type: text,
+              required: false,
+              order: 70,
+              placeholder_expression: false,
+              initial_value_expression: false,
+              placeholder: "",
+              initial_value: "",
+              sub_text: ""
+          }
+    - model: authentik_stages_prompt.prompt
+      identifiers: { name: t-f_text_area }
+      id: f_text_area
+      attrs:
+          {
+              field_key: f_text_area,
+              label: "About you",
+              type: text_area,
+              required: false,
+              order: 80,
+              placeholder_expression: false,
+              initial_value_expression: false,
+              placeholder: "",
+              initial_value: "",
+              sub_text: ""
+          }
+    - model: authentik_stages_prompt.prompt
+      identifiers: { name: t-f_text_read_only }
+      id: f_text_read_only
+      attrs:
+          {
+              field_key: f_text_read_only,
+              label: "Invited by",
+              type: text_read_only,
+              required: false,
+              order: 90,
+              placeholder_expression: false,
+              initial_value_expression: false,
+              placeholder: "",
+              initial_value: "Bob Example",
+              sub_text: ""
+          }
+    - model: authentik_stages_prompt.prompt
+      identifiers: { name: t-f_number }
+      id: f_number
+      attrs:
+          {
+              field_key: f_number,
+              label: "Number of seats",
+              type: number,
+              required: false,
+              order: 100,
+              placeholder_expression: false,
+              initial_value_expression: false,
+              placeholder: "",
+              initial_value: "",
+              sub_text: ""
+          }
+    - model: authentik_stages_prompt.prompt
+      identifiers: { name: t-f_date }
+      id: f_date
+      attrs:
+          {
+              field_key: f_date,
+              label: "First day",
+              type: date,
+              required: false,
+              order: 110,
+              placeholder_expression: false,
+              initial_value_expression: false,
+              placeholder: "",
+              initial_value: "",
+              sub_text: ""
+          }
+    - model: authentik_stages_prompt.prompt
+      identifiers: { name: t-f_file }
+      id: f_file
+      attrs:
+          {
+              field_key: f_file,
+              label: "Picture",
+              type: file,
+              required: false,
+              order: 120,
+              placeholder_expression: false,
+              initial_value_expression: false,
+              placeholder: "",
+              initial_value: "",
+              sub_text: ""
+          }
+    - model: authentik_stages_prompt.prompt
+      identifiers: { name: t-f_dropdown }
+      id: f_dropdown
+      attrs:
+          {
+              field_key: f_dropdown,
+              label: "Country",
+              type: dropdown,
+              required: false,
+              order: 130,
+              placeholder_expression: true,
+              initial_value_expression: false,
+              placeholder: "return ['Japan', 'France', 'Brazil']",
+              initial_value: "Japan",
+              sub_text: ""
+          }
+    - model: authentik_stages_prompt.prompt
+      identifiers: { name: t-f_radio_button_group }
+      id: f_radio_button_group
+      attrs:
+          {
+              field_key: f_radio_button_group,
+              label: "Plan",
+              type: radio-button-group,
+              required: false,
+              order: 140,
+              placeholder_expression: true,
+              initial_value_expression: false,
+              placeholder: "return ['Free', 'Team', 'Business']",
+              initial_value: "Team",
+              sub_text: ""
+          }
+    - model: authentik_stages_prompt.prompt
+      identifiers: { name: t-f_separator }
+      id: f_separator
+      attrs:
+          {
+              field_key: f_separator,
+              label: "-",
+              type: separator,
+              required: false,
+              order: 150,
+              placeholder_expression: false,
+              initial_value_expression: false,
+              placeholder: "Preferences",
+              initial_value: "",
+              sub_text: ""
+          }
+    - model: authentik_stages_prompt.prompt
+      identifiers: { name: t-f_checkbox }
+      id: f_checkbox
+      attrs:
+          {
+              field_key: f_checkbox,
+              label: "I agree to the terms",
+              type: checkbox,
+              required: false,
+              order: 160,
+              placeholder_expression: false,
+              initial_value_expression: false,
+              placeholder: "",
+              initial_value: "",
+              sub_text: ""
+          }
+    - model: authentik_stages_prompt.prompt
+      identifiers: { name: t-f_ak_locale }
+      id: f_ak_locale
+      attrs:
+          {
+              field_key: f_ak_locale,
+              label: "Language",
+              type: ak-locale,
+              required: false,
+              order: 170,
+              placeholder_expression: false,
+              initial_value_expression: false,
+              placeholder: "",
+              initial_value: "",
+              sub_text: ""
+          }
+    - model: authentik_stages_prompt.promptstage
+      identifiers: { name: t-fields }
+      id: t-fields
+      attrs:
+          {
+              fields:
+                  [
+                      !KeyOf f_alert_info,
+                      !KeyOf f_alert_warning,
+                      !KeyOf f_alert_danger,
+                      !KeyOf f_static,
+                      !KeyOf f_username,
+                      !KeyOf f_email,
+                      !KeyOf f_password,
+                      !KeyOf f_text,
+                      !KeyOf f_text_area,
+                      !KeyOf f_text_read_only,
+                      !KeyOf f_number,
+                      !KeyOf f_date,
+                      !KeyOf f_file,
+                      !KeyOf f_dropdown,
+                      !KeyOf f_radio_button_group,
+                      !KeyOf f_separator,
+                      !KeyOf f_checkbox,
+                      !KeyOf f_ak_locale
+                  ]
+          }
+    - model: authentik_flows.flow
+      identifiers: { slug: t-fields }
+      id: flow-t-fields
+      attrs:
+          {
+              name: t-fields,
+              title: "All fields",
+              designation: stage_configuration,
+              authentication: none,
+              layout: stacked
+          }
+    - model: authentik_flows.flowstagebinding
+      identifiers: { target: !KeyOf flow-t-fields, stage: !KeyOf t-fields, order: 10 }
+    - model: authentik_flows.flowstagebinding
+      identifiers: { target: !KeyOf flow-t-enroll, stage: !KeyOf t-fields, order: 10 }
+
+    # Pages with one purpose
+    - model: authentik_stages_dummy.dummystage
+      identifiers: { name: t-dummy }
+      id: t-dummy
+    - model: authentik_stages_deny.denystage
+      identifiers: { name: t-deny }
+      id: t-deny
+      attrs: { deny_message: Your account may not open this application. }
+    - model: authentik_stages_authenticator_totp.authenticatortotpstage
+      identifiers: { name: t-totp }
+      id: t-totp
+      attrs: { digits: 6 }
+    - model: authentik_stages_authenticator_static.authenticatorstaticstage
+      identifiers: { name: t-static }
+      id: t-static
+      attrs: { token_count: 6, token_length: 12 }
+    - model: authentik_stages_authenticator_webauthn.authenticatorwebauthnstage
+      identifiers: { name: t-webauthn }
+      id: t-webauthn
+    - model: authentik_flows.flow
+      identifiers: { slug: t-dummy }
+      id: flow-t-dummy
+      attrs:
+          {
+              name: t-dummy,
+              title: "Something to confirm",
+              designation: stage_configuration,
+              authentication: none,
+              layout: stacked
+          }
+    - model: authentik_flows.flowstagebinding
+      identifiers: { target: !KeyOf flow-t-dummy, stage: !KeyOf t-dummy, order: 10 }
+    - model: authentik_flows.flow
+      identifiers: { slug: t-deny }
+      id: flow-t-deny
+      attrs:
+          {
+              name: t-deny,
+              title: "Not allowed",
+              designation: stage_configuration,
+              authentication: none,
+              layout: stacked
+          }
+    - model: authentik_flows.flowstagebinding
+      identifiers: { target: !KeyOf flow-t-deny, stage: !KeyOf t-deny, order: 10 }
+    - model: authentik_flows.flow
+      identifiers: { slug: t-totp }
+      id: flow-t-totp
+      attrs:
+          {
+              name: t-totp,
+              title: "Set up an authenticator app",
+              designation: stage_configuration,
+              authentication: require_authenticated,
+              layout: stacked
+          }
+    - model: authentik_flows.flowstagebinding
+      identifiers: { target: !KeyOf flow-t-totp, stage: !KeyOf t-totp, order: 10 }
+    - model: authentik_flows.flow
+      identifiers: { slug: t-static }
+      id: flow-t-static
+      attrs:
+          {
+              name: t-static,
+              title: "Recovery codes",
+              designation: stage_configuration,
+              authentication: require_authenticated,
+              layout: stacked
+          }
+    - model: authentik_flows.flowstagebinding
+      identifiers: { target: !KeyOf flow-t-static, stage: !KeyOf t-static, order: 10 }
+    - model: authentik_flows.flow
+      identifiers: { slug: t-webauthn }
+      id: flow-t-webauthn
+      attrs:
+          {
+              name: t-webauthn,
+              title: "Set up a security key",
+              designation: stage_configuration,
+              authentication: require_authenticated,
+              layout: stacked
+          }
+    - model: authentik_flows.flowstagebinding
+      identifiers: { target: !KeyOf flow-t-webauthn, stage: !KeyOf t-webauthn, order: 10 }
+
+    # Applications: the consent page and the library
+    - model: authentik_providers_oauth2.oauth2provider
+      identifiers: { name: t-shop }
+      id: provider
+      attrs:
+          authorization_flow:
+              !Find [authentik_flows.flow, [slug, default-provider-authorization-explicit-consent]]
+          invalidation_flow: !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
+          client_type: public
+          grant_types: [authorization_code]
+          client_id: t-shop
+          redirect_uris:
+              [{ matching_mode: strict, url: "http://localhost/callback", redirect_uri_type: authorization }]
+          property_mappings:
+              - !Find [
+                    authentik_providers_oauth2.scopemapping,
+                    [managed, goauthentik.io/providers/oauth2/scope-openid]
+                ]
+              - !Find [
+                    authentik_providers_oauth2.scopemapping,
+                    [managed, goauthentik.io/providers/oauth2/scope-email]
+                ]
+              - !Find [
+                    authentik_providers_oauth2.scopemapping,
+                    [managed, goauthentik.io/providers/oauth2/scope-profile]
+                ]
+    - model: authentik_core.application
+      identifiers: { slug: shop }
+      attrs:
+          {
+              name: Bookshop,
+              provider: !KeyOf provider,
+              group: Work,
+              meta_publisher: "Example Books",
+              meta_description: "Bookshop of the example company",
+              meta_launch_url: "https://example.com/shop"
+          }
+    - model: authentik_core.application
+      identifiers: { slug: wiki }
+      attrs:
+          {
+              name: Wiki,
+              group: Work,
+              meta_publisher: "Example",
+              meta_description: "Wiki of the example company",
+              meta_launch_url: "https://example.com/wiki"
+          }
+    - model: authentik_core.application
+      identifiers: { slug: mail }
+      attrs:
+          {
+              name: Mail,
+              group: Work,
+              meta_publisher: "Example",
+              meta_description: "Mail of the example company",
+              meta_launch_url: "https://example.com/mail"
+          }
+    - model: authentik_core.application
+      identifiers: { slug: photos }
+      attrs:
+          {
+              name: Photos,
+              group: Private,
+              meta_publisher: "",
+              meta_description: "Photos of the example company",
+              meta_launch_url: "https://example.com/photos"
+          }
+    - model: authentik_core.application
+      identifiers: { slug: music }
+      attrs:
+          {
+              name: Music,
+              group: Private,
+              meta_publisher: "",
+              meta_description: "Music of the example company",
+              meta_launch_url: "https://example.com/music"
+          }
+
+    # One brand for each theme, chosen by the host name, which includes the port: http://<theme>.localhost:18200. `plain` is authentik as it comes.
+    - model: authentik_brands.brand
+      identifiers: { domain: !Format ["basecoat.localhost:%s", !Env [E2E_PORT, "18200"]] }
+      state: created
+      attrs:
+          branding_title: authentik
+          flow_authentication: !Find [authentik_flows.flow, [slug, default-authentication-flow]]
+          flow_invalidation: !Find [authentik_flows.flow, [slug, default-invalidation-flow]]
+          flow_user_settings: !Find [authentik_flows.flow, [slug, default-user-settings-flow]]
+    - model: authentik_brands.brand
+      identifiers: { domain: !Format ["beercss.localhost:%s", !Env [E2E_PORT, "18200"]] }
+      state: created
+      attrs:
+          branding_title: authentik
+          flow_authentication: !Find [authentik_flows.flow, [slug, default-authentication-flow]]
+          flow_invalidation: !Find [authentik_flows.flow, [slug, default-invalidation-flow]]
+          flow_user_settings: !Find [authentik_flows.flow, [slug, default-user-settings-flow]]
+    - model: authentik_brands.brand
+      identifiers: { domain: !Format ["bootstrap.localhost:%s", !Env [E2E_PORT, "18200"]] }
+      state: created
+      attrs:
+          branding_title: authentik
+          flow_authentication: !Find [authentik_flows.flow, [slug, default-authentication-flow]]
+          flow_invalidation: !Find [authentik_flows.flow, [slug, default-invalidation-flow]]
+          flow_user_settings: !Find [authentik_flows.flow, [slug, default-user-settings-flow]]
+    - model: authentik_brands.brand
+      identifiers: { domain: !Format ["bulma.localhost:%s", !Env [E2E_PORT, "18200"]] }
+      state: created
+      attrs:
+          branding_title: authentik
+          flow_authentication: !Find [authentik_flows.flow, [slug, default-authentication-flow]]
+          flow_invalidation: !Find [authentik_flows.flow, [slug, default-invalidation-flow]]
+          flow_user_settings: !Find [authentik_flows.flow, [slug, default-user-settings-flow]]
+    - model: authentik_brands.brand
+      identifiers: { domain: !Format ["daisyui.localhost:%s", !Env [E2E_PORT, "18200"]] }
+      state: created
+      attrs:
+          branding_title: authentik
+          flow_authentication: !Find [authentik_flows.flow, [slug, default-authentication-flow]]
+          flow_invalidation: !Find [authentik_flows.flow, [slug, default-invalidation-flow]]
+          flow_user_settings: !Find [authentik_flows.flow, [slug, default-user-settings-flow]]
+    - model: authentik_brands.brand
+      identifiers: { domain: !Format ["oat.localhost:%s", !Env [E2E_PORT, "18200"]] }
+      state: created
+      attrs:
+          branding_title: authentik
+          flow_authentication: !Find [authentik_flows.flow, [slug, default-authentication-flow]]
+          flow_invalidation: !Find [authentik_flows.flow, [slug, default-invalidation-flow]]
+          flow_user_settings: !Find [authentik_flows.flow, [slug, default-user-settings-flow]]
+    - model: authentik_brands.brand
+      identifiers: { domain: !Format ["primer.localhost:%s", !Env [E2E_PORT, "18200"]] }
+      state: created
+      attrs:
+          branding_title: authentik
+          flow_authentication: !Find [authentik_flows.flow, [slug, default-authentication-flow]]
+          flow_invalidation: !Find [authentik_flows.flow, [slug, default-invalidation-flow]]
+          flow_user_settings: !Find [authentik_flows.flow, [slug, default-user-settings-flow]]
+    - model: authentik_brands.brand
+      identifiers: { domain: !Format ["tabler.localhost:%s", !Env [E2E_PORT, "18200"]] }
+      state: created
+      attrs:
+          branding_title: authentik
+          flow_authentication: !Find [authentik_flows.flow, [slug, default-authentication-flow]]
+          flow_invalidation: !Find [authentik_flows.flow, [slug, default-invalidation-flow]]
+          flow_user_settings: !Find [authentik_flows.flow, [slug, default-user-settings-flow]]
+    - model: authentik_brands.brand
+      identifiers: { domain: !Format ["plain.localhost:%s", !Env [E2E_PORT, "18200"]] }
+      state: created
+      attrs:
+          branding_title: authentik
+          flow_authentication: !Find [authentik_flows.flow, [slug, default-authentication-flow]]
+          flow_invalidation: !Find [authentik_flows.flow, [slug, default-invalidation-flow]]
+          flow_user_settings: !Find [authentik_flows.flow, [slug, default-user-settings-flow]]
