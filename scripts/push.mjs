@@ -1,9 +1,10 @@
 /** Puts built themes into the brands of the test authentik: node scripts/push.mjs [theme ...] */
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { settle } from "./settle.mjs";
 
 const root = join(import.meta.dirname, "..");
-const port = process.env.E2E_PORT ?? 18200;
+const port = Number(process.env.E2E_PORT ?? 18200);
 const api = `http://127.0.0.1:${port}/api/v3`;
 const headers = { authorization: "Bearer test-only-token", "content-type": "application/json" };
 const names = process.argv.length > 2 ? process.argv.slice(2) : readdirSync(join(root, "themes"));
@@ -25,5 +26,6 @@ for (const name of names) {
     process.stdout.write(`${name}: http://${name}.localhost:${port}\n`);
 }
 
-// authentik remembers a brand for a second (tests/authentik/compose.yml).
-await new Promise(resolve => setTimeout(resolve, 1500));
+for (const name of names) {
+    await settle(port, name, readFileSync(join(root, "dist", `${name}.css`), "utf8"));
+}
