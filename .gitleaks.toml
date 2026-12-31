@@ -4,3 +4,7 @@
 
 [extend]
 useDefault = true
+
+[[allowlists]]
+description = "The API token of the test authentik, which listens on this machine only (tests/authentik/compose.yml)"
+regexes = ['''test-only-token''']
