@@ -13,3 +13,4 @@ All notable changes to this project are documented here. The format follows
 - Light and dark schemes, following authentik.
 - A build that rewrites the selectors of a library to authentik's elements.
 - Tests in a real authentik: a comparison of each part with the library, axe on every page, and phone width.
+- The specification in the layout of Spec Kit: specification, plan, research, data model, contracts, quickstart, tasks.
